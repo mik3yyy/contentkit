@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db"
 import { getDownloadUrl } from "@/lib/r2"
-import { notFound } from "next/navigation"
+import { coverUrl } from "@/lib/previews"
+import { auth } from "@/lib/auth"
+import { notFound, redirect } from "next/navigation"
 import VideoDetail from "./VideoDetail"
 
 export default async function ClipDetailPage({
@@ -8,6 +10,10 @@ export default async function ClipDetailPage({
 }: {
   params: Promise<{ id: string }>
 }) {
+  // The layout's check does not stop this page from running, so check here before making a file link
+  const session = await auth()
+  if (!session?.user?.hasPaid) redirect("/#pricing")
+
   const { id } = await params
 
   const item = await prisma.content.findUnique({
@@ -39,11 +45,16 @@ export default async function ClipDetailPage({
     try { previewUrl = await getDownloadUrl(item.r2Key) } catch { /* R2 not configured */ }
   }
 
+  // The storage key stays on the server
+  const { r2Key: _r2Key, ...shown } = item
+  void _r2Key
+  const withCover = <T extends { thumbnailUrl: string | null }>(c: T) => ({ ...c, thumbnailUrl: coverUrl(c.thumbnailUrl) })
+
   return (
     <VideoDetail
-      item={item}
-      packItems={packItems}
-      relatedItems={relatedItems}
+      item={withCover(shown)}
+      packItems={packItems.map(withCover)}
+      relatedItems={relatedItems.map(withCover)}
       previewUrl={previewUrl}
     />
   )

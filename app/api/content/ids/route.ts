@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server"
-import { auth } from "@/lib/auth"
+import { requireBuyer } from "@/lib/access"
 import { prisma } from "@/lib/db"
 
 export async function GET(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.email) return Response.json({ error: "Unauthorized" }, { status: 401 })
+  const buyer = await requireBuyer()
+  if ("denied" in buyer) return buyer.denied
 
   const { searchParams } = new URL(req.url)
   const niche = searchParams.get("niche") || undefined

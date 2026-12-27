@@ -1,12 +1,11 @@
 import { prisma } from "@/lib/db"
-import { getPublicUrl } from "@/lib/r2"
+import { PREVIEW_CLIPS, coverUrl } from "@/lib/previews"
 import Navbar from "@/components/landing/Navbar"
 import Hero from "@/components/landing/Hero"
 import TheProblem from "@/components/landing/TheProblem"
 import TheSolution from "@/components/landing/TheSolution"
 import WhatsInside, { type ClipItem, type EbookItem } from "@/components/landing/WhatsInside"
 import NichesSection, { type NicheRowData } from "@/components/landing/NichesSection"
-import FreeSampleCTA from "@/components/landing/FreeSampleCTA"
 import Pricing from "@/components/landing/Pricing"
 import FAQ from "@/components/landing/FAQ"
 import DarkCTA from "@/components/landing/DarkCTA"
@@ -22,64 +21,10 @@ function formatTitle(key: string): string {
   return key.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
 }
 
-// Query each niche in parallel with its own take — prevents one niche consuming all slots
-async function fetchNicheVideosIndependent(niches: string[], perNiche: number): Promise<Record<string, VideoItem[]>> {
-  try {
-    const rows = await Promise.all(
-      niches.map(niche =>
-        prisma.content.findMany({
-          where: { type: "video", niche },
-          select: { id: true, r2Key: true, thumbnailUrl: true, niche: true },
-          orderBy: { createdAt: "desc" },
-          take: perNiche,
-        })
-      )
-    )
-
-    return Object.fromEntries(
-      niches.map((niche, i) => [
-        niche,
-        rows[i].map(item => ({
-          id:           item.id,
-          videoUrl:     getPublicUrl(item.r2Key),
-          thumbnailUrl: item.thumbnailUrl,
-          niche:        item.niche,
-        } satisfies VideoItem)),
-      ])
-    )
-  } catch {
-    return {}
-  }
-}
-
-async function fetchClipItems(count: number): Promise<ClipItem[]> {
-  try {
-    // Pick one video per niche from non-gaming niches so the grid looks varied
-    const niches = await prisma.content.groupBy({
-      by: ["niche"],
-      where: { type: "video", niche: { not: "gaming" } },
-      _count: { id: true },
-      orderBy: { _count: { id: "desc" } },
-      take: count,
-    })
-    const rows = await Promise.all(
-      niches.map(g =>
-        prisma.content.findFirst({
-          where: { type: "video", niche: g.niche },
-          select: { id: true, r2Key: true, thumbnailUrl: true },
-          orderBy: { createdAt: "desc" },
-        })
-      )
-    )
-    const valid = rows.filter(Boolean) as NonNullable<typeof rows[number]>[]
-    return valid.map(row => ({
-      id:           row.id,
-      videoUrl:     getPublicUrl(row.r2Key),
-      thumbnailUrl: row.thumbnailUrl,
-    }))
-  } catch {
-    return []
-  }
+// Signed-out visitors only ever get the small copies in public/previews
+function previewVideos(niche: string): VideoItem[] {
+  return PREVIEW_CLIPS.filter(c => c.niche === niche)
+    .map(c => ({ id: c.src, videoUrl: c.src, thumbnailUrl: null, niche }))
 }
 
 async function fetchEbookItems(count: number): Promise<EbookItem[]> {
@@ -90,7 +35,7 @@ async function fetchEbookItems(count: number): Promise<EbookItem[]> {
       orderBy: { createdAt: "desc" },
       take: count,
     })
-    return rows.map(row => ({ id: row.id, thumbnailUrl: row.thumbnailUrl, title: row.title }))
+    return rows.map(row => ({ id: row.id, thumbnailUrl: coverUrl(row.thumbnailUrl), title: row.title }))
   } catch {
     return []
   }
@@ -109,29 +54,27 @@ export default async function LandingPage() {
   const orderedNiches = [
     ...nicheGroups.filter(g => g.niche !== "gaming"),
     ...nicheGroups.filter(g => g.niche === "gaming"),
-  ].slice(0, 5)
-
-  const nicheKeys = orderedNiches.map(g => g.niche)
+  ].filter(g => PREVIEW_CLIPS.some(c => c.niche === g.niche)).slice(0, 5)
 
   // Hero: top 2 niches (excludes gaming) for a premium first impression
-  const heroNiches = nicheGroups
+  const heroNiches = orderedNiches
     .filter(g => g.niche !== "gaming")
     .slice(0, 2)
     .map(g => g.niche)
 
-  const [heroVideos, nicheVideos, clipItems, ebookItems] = await Promise.all([
-    fetchNicheVideosIndependent(heroNiches, 6),
-    fetchNicheVideosIndependent(nicheKeys, 6),
-    fetchClipItems(5),
-    fetchEbookItems(16),
-  ])
+  const ebookItems = await fetchEbookItems(16)
+  const heroItems: VideoItem[] = heroNiches.flatMap(previewVideos)
 
-  const heroItems: VideoItem[] = Object.values(heroVideos).flat()
+  // One clip per niche, so the grid looks varied
+  const clipItems: ClipItem[] = orderedNiches.map(g => {
+    const { id, videoUrl } = previewVideos(g.niche)[0]
+    return { id, videoUrl: videoUrl!, thumbnailUrl: null }
+  })
 
   const nicheRows: NicheRowData[] = orderedNiches.map((g, i) => ({
     key:       g.niche,
     title:     formatTitle(g.niche),
-    items:     nicheVideos[g.niche] ?? [],
+    items:     previewVideos(g.niche),
     direction: (i % 2 === 0 ? "forward" : "reverse") as "forward" | "reverse",
   }))
 
@@ -143,7 +86,6 @@ export default async function LandingPage() {
       <FadeIn><TheSolution /></FadeIn>
       <FadeIn><WhatsInside clipItems={clipItems} ebookItems={ebookItems} niches={nicheGroups.map(g => formatTitle(g.niche))} /></FadeIn>
       <FadeIn><NichesSection rows={nicheRows} /></FadeIn>
-      <FadeIn><FreeSampleCTA /></FadeIn>
       <FadeIn><Pricing /></FadeIn>
       <FadeIn><FAQ /></FadeIn>
       <FadeIn><DarkCTA /></FadeIn>

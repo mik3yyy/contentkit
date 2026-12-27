@@ -1,11 +1,15 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/db"
+import { AI_PLAN_OPEN } from "@/lib/checkout"
+import PausedNotice from "../PausedNotice"
 import ClipUploadForm from "./ClipUploadForm"
 
 export default async function ClipPage() {
   const session = await auth()
   if (!session?.user?.email) redirect("/sign-in?callbackUrl=/generate/clip")
+
+  if (!AI_PLAN_OPEN) return <PausedNotice />
 
   const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "true"
   const user = await prisma.user.findUnique({ where: { email: session.user.email } })

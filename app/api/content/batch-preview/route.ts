@@ -1,11 +1,11 @@
 import { NextRequest } from "next/server"
-import { auth } from "@/lib/auth"
+import { requireBuyer } from "@/lib/access"
 import { prisma } from "@/lib/db"
 import { getDownloadUrl } from "@/lib/r2"
 
 export async function POST(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.email) return Response.json({ error: "Unauthorized" }, { status: 401 })
+  const buyer = await requireBuyer()
+  if ("denied" in buyer) return buyer.denied
 
   const { ids } = await req.json() as { ids: string[] }
   if (!Array.isArray(ids) || ids.length === 0) return Response.json({ urls: [] })

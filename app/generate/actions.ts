@@ -3,6 +3,7 @@
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/db"
 import { getDownloadUrl } from "@/lib/r2"
+import { AI_PLAN_OPEN, AI_PLAN_PAUSED_NOTICE } from "@/lib/checkout"
 import { revalidatePath } from "next/cache"
 
 const NICHE_ONLY_CREDIT_COST = 100
@@ -43,6 +44,8 @@ export async function saveOnboarding(answers: { goal: string; niche: string }) {
 }
 
 export async function generateFromNiche(niche: string) {
+  if (!AI_PLAN_OPEN) return { error: AI_PLAN_PAUSED_NOTICE }
+
   const session = await auth()
   if (!session?.user?.email) throw new Error("Not signed in")
 
@@ -86,6 +89,8 @@ export async function generateFromNiche(niche: string) {
 }
 
 export async function startClippingJob(sourceR2Key: string, niche: string) {
+  if (!AI_PLAN_OPEN) return { error: AI_PLAN_PAUSED_NOTICE }
+
   const session = await auth()
   if (!session?.user?.email) throw new Error("Not signed in")
 
@@ -95,6 +100,9 @@ export async function startClippingJob(sourceR2Key: string, niche: string) {
   if (!isDemo && user.credits < CLIPPING_CREDIT_COST) {
     return { error: `Not enough credits (need ${CLIPPING_CREDIT_COST}, have ${user.credits})` }
   }
+
+  // The key comes from the browser, so accept only this person's own uploads
+  if (!sourceR2Key.startsWith(`generate-uploads/${user.id}/`)) return { error: "Upload not found" }
 
   const brollCount = await prisma.content.count({ where: { type: "video", niche, role: "broll" } })
   if (brollCount === 0) {
@@ -146,6 +154,8 @@ export async function getJobStatus(jobId: string) {
 }
 
 export async function regenerateSegment(jobId: string, segmentIndex: number) {
+  if (!AI_PLAN_OPEN) return { error: AI_PLAN_PAUSED_NOTICE }
+
   const session = await auth()
   if (!session?.user?.email) throw new Error("Not signed in")
 
@@ -189,6 +199,8 @@ export async function regenerateSegment(jobId: string, segmentIndex: number) {
 }
 
 export async function startScriptJob(script: string, niche: string, voiceover: boolean) {
+  if (!AI_PLAN_OPEN) return { error: AI_PLAN_PAUSED_NOTICE }
+
   const session = await auth()
   if (!session?.user?.email) throw new Error("Not signed in")
 
@@ -233,6 +245,8 @@ export async function startScriptJob(script: string, niche: string, voiceover: b
 }
 
 export async function regenerateScriptSegment(jobId: string, segmentIndex: number) {
+  if (!AI_PLAN_OPEN) return { error: AI_PLAN_PAUSED_NOTICE }
+
   const session = await auth()
   if (!session?.user?.email) throw new Error("Not signed in")
 

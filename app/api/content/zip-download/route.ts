@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server"
 import JSZip from "jszip"
-import { auth } from "@/lib/auth"
+import { requireBuyer } from "@/lib/access"
 import { prisma } from "@/lib/db"
 import { getDownloadUrl } from "@/lib/r2"
 
@@ -22,10 +22,8 @@ function folderName(niche: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.email) return Response.json({ error: "Unauthorized" }, { status: 401 })
-  const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "true"
-  if (!isDemo && !session.user?.hasPaid) return Response.json({ error: "Payment required" }, { status: 403 })
+  const buyer = await requireBuyer()
+  if ("denied" in buyer) return buyer.denied
 
   const { ids, zipName } = await req.json() as { ids: string[]; zipName?: string }
   if (!Array.isArray(ids) || ids.length === 0) return Response.json({ error: "No ids" }, { status: 400 })
@@ -45,6 +43,7 @@ export async function POST(req: NextRequest) {
   }
 
   const zip = new JSZip()
+  let added = 0
 
   // De-duplicate filenames within each folder
   for (const [niche, nicheItems] of byNiche) {
@@ -66,12 +65,15 @@ export async function POST(req: NextRequest) {
           if (!res.ok) return
           const buf = await res.arrayBuffer()
           folder.file(filename, buf, { compression: "STORE" })
+          added++
         } catch {
           // skip failed items silently
         }
       })
     )
   }
+
+  if (added === 0) return Response.json({ error: "The files could not be opened" }, { status: 502 })
 
   const zipBuffer = await zip.generateAsync({
     type: "nodebuffer",
@@ -80,14 +82,21 @@ export async function POST(req: NextRequest) {
 
   const name = (zipName ?? "contentkit").replace(/[^a-zA-Z0-9 \-_]/g, "").trim()
 
-  // Convert Buffer to Uint8Array for the Web Response API
-  const body = new Uint8Array(zipBuffer)
+  // Sent in pieces, because the host limits the size of an answer sent in one go
+  const CHUNK = 256 * 1024
+  let sent = 0
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (sent >= zipBuffer.length) return controller.close()
+      controller.enqueue(new Uint8Array(zipBuffer.subarray(sent, sent + CHUNK)))
+      sent += CHUNK
+    },
+  })
 
   return new Response(body, {
     headers: {
       "Content-Type":        "application/zip",
       "Content-Disposition": `attachment; filename="${encodeURIComponent(name)}.zip"`,
-      "Content-Length":      String(body.byteLength),
     },
   })
 }

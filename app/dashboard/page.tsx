@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/db"
+import { coverUrl } from "@/lib/previews"
 import Link from "next/link"
 
 export default async function DashboardPage() {
@@ -82,9 +83,9 @@ export default async function DashboardPage() {
             <div className="flex gap-2.5 flex-wrap">
               {user.favorites.map((f: typeof user.favorites[0]) => (
                 <div key={f.id} className="w-[100px] h-[130px] rounded-xl overflow-hidden bg-gray-800">
-                  {f.content.thumbnailUrl ? (
+                  {coverUrl(f.content.thumbnailUrl) ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={f.content.thumbnailUrl} alt={f.content.title} className="w-full h-full object-cover opacity-80" />
+                    <img src={coverUrl(f.content.thumbnailUrl)!} alt={f.content.title} className="w-full h-full object-cover opacity-80" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-500 text-[11px] p-2 text-center">{f.content.title}</div>
                   )}

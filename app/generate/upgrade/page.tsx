@@ -1,9 +1,12 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import SubscribeButton from "./SubscribeButton"
-import { CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
+import PausedNotice from "../PausedNotice"
+import { AI_PLAN_OPEN, CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
 
 export default async function UpgradePage() {
+  if (!AI_PLAN_OPEN) return <PausedNotice />
+
   const session = await auth()
   const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "true"
   if (!isDemo && session?.user?.subscriptionStatus === "active") redirect("/generate")

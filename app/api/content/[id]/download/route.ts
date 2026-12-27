@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server"
-import { auth } from "@/lib/auth"
+import { requireBuyer } from "@/lib/access"
 import { prisma } from "@/lib/db"
 import { getDownloadUrl } from "@/lib/r2"
 
@@ -7,13 +7,8 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await auth()
-  if (!session?.user?.email) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 })
-  }
-  if (!session.user.hasPaid) {
-    return Response.json({ error: "Payment required" }, { status: 403 })
-  }
+  const buyer = await requireBuyer()
+  if ("denied" in buyer) return buyer.denied
 
   const { id } = await params
   const content = await prisma.content.findUnique({ where: { id } })
@@ -22,7 +17,7 @@ export async function GET(
   }
 
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email },
+    where: { email: buyer.email },
   })
   if (!user) return Response.json({ error: "User not found" }, { status: 404 })
 

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/db"
+import { coverUrl } from "@/lib/previews"
 import LibraryClient from "./LibraryClient"
 
 export default async function LibraryPage({
@@ -61,7 +62,7 @@ export default async function LibraryPage({
 
   return (
     <LibraryClient
-      items={items}
+      items={items.map(i => ({ ...i, thumbnailUrl: coverUrl(i.thumbnailUrl) }))}
       total={total}
       page={page}
       take={take}

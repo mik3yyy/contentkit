@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/db"
+import { coverUrl } from "@/lib/previews"
 import Link from "next/link"
 
 export default async function FavoritesPage() {
@@ -30,9 +31,9 @@ export default async function FavoritesPage() {
           {user.favorites.map((f: typeof user.favorites[0]) => (
             <div key={f.id} className="group cursor-pointer">
               <div className="relative rounded-xl overflow-hidden mb-2 bg-gray-900" style={{ aspectRatio: "3/4" }}>
-                {f.content.thumbnailUrl ? (
+                {coverUrl(f.content.thumbnailUrl) ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={f.content.thumbnailUrl} alt={f.content.title} className="w-full h-full object-cover" />
+                  <img src={coverUrl(f.content.thumbnailUrl)!} alt={f.content.title} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900">
                     <span className="text-gray-500 text-[11px] uppercase tracking-wider">{f.content.type}</span>

@@ -1,9 +1,12 @@
 import { auth } from "@/lib/auth"
 import { getStripe, GENERATE_PRICE_ID } from "@/lib/stripe"
 import { prisma } from "@/lib/db"
-import { CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
+import { AI_PLAN_OPEN, AI_PLAN_PAUSED_NOTICE, CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
 
 export async function POST() {
+  if (!AI_PLAN_OPEN) {
+    return Response.json({ error: AI_PLAN_PAUSED_NOTICE }, { status: 503 })
+  }
   if (!CHECKOUT_OPEN) {
     return Response.json({ error: CHECKOUT_CLOSED_NOTICE }, { status: 503 })
   }
