@@ -11,8 +11,7 @@ export default function DarkCTA() {
           Start creating.
         </p>
         <p className="text-[16px] text-gray-400 mb-10 leading-relaxed">
-          100,000+ HD &amp; 4K videos · 5,000+ rebrandable bonuses ·<br />
-          full commercial license · one payment, lifetime access.
+          Short vertical video clips and ebooks. $12, one payment.
         </p>
         <Link href="#pricing" className="inline-flex items-center gap-2.5 bg-white text-black font-bold text-[16px] px-10 py-5 rounded-2xl hover:bg-gray-100 transition-colors">
           Get ContentKit

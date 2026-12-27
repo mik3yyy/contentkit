@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { FILE_RIGHTS } from "@/lib/fileRights"
 
 export const metadata = { title: "Terms & Conditions – ContentKit" }
 
@@ -9,7 +10,7 @@ export default function Terms() {
         <Link href="/" className="text-[13px] text-gray-500 hover:text-black transition-colors mb-10 inline-block">← Back to ContentKit</Link>
 
         <h1 className="text-[42px] font-black tracking-tight text-black mb-2">Terms &amp; Conditions</h1>
-        <p className="text-[13px] text-gray-400 mb-10">Last updated: June 2026</p>
+        <p className="text-[13px] text-gray-400 mb-10">Last updated: December 2026</p>
 
         <div className="space-y-8 text-[15px] text-gray-700 leading-relaxed">
 
@@ -20,24 +21,13 @@ export default function Terms() {
 
           <section>
             <h2 className="text-[20px] font-bold text-black mb-3">2. The Product</h2>
-            <p>ContentKit provides a one-time-payment digital library containing video clips, ebooks, templates, presets, and related digital assets (&quot;Content&quot;). Access is granted immediately upon successful payment and remains valid for the lifetime of the product.</p>
+            <p>ContentKit provides a one-time-payment digital library containing video clips and ebooks (&quot;Content&quot;). Access is granted immediately upon successful payment.</p>
           </section>
 
           <section>
-            <h2 className="text-[20px] font-bold text-black mb-3">3. License</h2>
-            <p>Upon purchase you receive a <strong>non-exclusive, worldwide, perpetual license</strong> to:</p>
-            <ul className="list-disc pl-5 mt-3 space-y-2">
-              <li>Download, edit, and use the Content for personal and commercial projects.</li>
-              <li>Post Content on social media platforms (TikTok, Instagram, YouTube, etc.).</li>
-              <li>Resell the Content as standalone digital products or as part of bundles.</li>
-              <li>Deliver Content to clients as part of a paid service.</li>
-            </ul>
-            <p className="mt-4">You may <strong>not</strong>:</p>
-            <ul className="list-disc pl-5 mt-3 space-y-2">
-              <li>Redistribute the ContentKit library in its entirety as a competing product.</li>
-              <li>Share login credentials with others.</li>
-              <li>Claim original authorship of unmodified Content.</li>
-            </ul>
+            <h2 className="text-[20px] font-bold text-black mb-3">3. What you may do with the files</h2>
+            {FILE_RIGHTS.map(line => <p key={line} className="mb-3">{line}</p>)}
+            <p>If you bought before 27 December 2026, the terms shown when you bought still apply where they are better for you.</p>
           </section>
 
           <section>

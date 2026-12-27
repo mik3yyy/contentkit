@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import { getGlobalMuted, setGlobalMuted } from "@/lib/videoPreviewState"
+import { FILE_RIGHTS } from "@/lib/fileRights"
 
 interface Item {
   id: string; title: string; type: string; niche: string
@@ -45,9 +46,7 @@ const USE_CASES = [
 ]
 
 const FAQ = [
-  { q: "Can I edit and resell this clip?", a: "Yes. Drop into your editor, recut, caption, brand it. Use in your reels, ads, products, client work. Keep all revenue." },
-  { q: "What's the license?",              a: "Commercial use, perpetual, no attribution required. Use in ads, products, client deliverables — your call." },
-  { q: "What format is it?",               a: "Stream-ready 9:16 footage at HD or higher. Download the source file, drop into any editor, no transcoding needed." },
+  { q: "What may I do with this file?",     a: FILE_RIGHTS.join(" ") },
   { q: "Will this work for my niche?",     a: "If your audience overlaps with the category above, yes. Pair with hooks and captions that match your brand voice." },
 ]
 
@@ -271,12 +270,6 @@ export default function VideoDetail({
 
           {/* Stats row below video */}
           <div className="flex items-center gap-5 px-5 py-3 border-t border-white/10">
-            <span className="text-[11px] text-gray-400 flex items-center gap-1.5">
-              <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-              </svg>
-              HD
-            </span>
             {isVideo && <span className="text-[11px] text-gray-400">9:16</span>}
             {item.durationSeconds && <span className="text-[11px] text-gray-400">{fmtDuration(item.durationSeconds)}</span>}
             {item.fileSizeBytes   && <span className="text-[11px] text-gray-400">{fmtSize(item.fileSizeBytes)}</span>}
@@ -301,7 +294,7 @@ export default function VideoDetail({
 
           <p className="text-[15px] text-gray-500 italic mb-7 leading-relaxed">
             {isVideo
-              ? `Stream-ready 9:16 footage you can drop into reels, ads, lead magnets, and content for the ${item.niche.replace(/-/g, " ")} niche. Re-edit, caption, brand it, ship it.`
+              ? `Vertical footage you can drop into reels, ads, lead magnets, and content for the ${item.niche.replace(/-/g, " ")} niche. Re-edit, caption, brand it, ship it.`
               : `A complete guide you can read, reference, and repurpose for the ${item.niche.replace(/-/g, " ")} niche.`}
           </p>
 
@@ -342,16 +335,6 @@ export default function VideoDetail({
             </button>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-3 mb-7">
-            {[{ label: "License", value: "Commercial use" }, { label: "Access", value: "Lifetime" }, { label: "Royalties", value: "Included" }].map(s => (
-              <div key={s.label} className="border border-gray-100 rounded-xl p-3.5">
-                <p className="text-[9.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1">{s.label}</p>
-                <p className="text-[13px] font-semibold text-gray-900">{s.value}</p>
-              </div>
-            ))}
-          </div>
-
           {/* Tags */}
           <div className="flex flex-wrap gap-2">
             <Link href={`/dashboard/library?niche=${item.niche}&type=${backType}`}
@@ -367,7 +350,7 @@ export default function VideoDetail({
 
       {/* 4 ways */}
       <div className="border-t border-gray-100 px-10 py-14">
-        <h2 className="text-[26px] font-bold text-black mb-8">4 ways creators are shipping with footage like this</h2>
+        <h2 className="text-[26px] font-bold text-black mb-8">4 ways to use footage like this</h2>
         <div className="grid grid-cols-2 gap-4">
           {USE_CASES.map(uc => (
             <div key={uc.title} className="border border-gray-100 rounded-2xl p-5">

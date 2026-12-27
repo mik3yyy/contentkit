@@ -2,18 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 
-const NICHES_TOP = [
-  ["Luxury","12,400+"],["Fitness","9,800+"],["Money","8,200+"],["Travel","7,600+"],["Motivation","6,900+"],["Food","6,100+"],
-]
-const NICHES_BOT = [
-  ["Lifestyle","5,400+"],["Nature","5,200+"],["Cars","4,800+"],["Business","4,600+"],["Gaming","3,900+"],["Animals","3,700+"],
-]
-const NICHES_SMALL = [
-  "Calisthenics","Real Estate","Crypto","Beauty","Fashion","Tech","Cooking","Self-help","Pets","Mindset",
-]
-
-const TEMPLATES = ["Offer Page","Welcome Email","Hook List","Content Plan","Lead Magnet","Sound Pack"]
-
 export type ClipItem  = { id: string; videoUrl: string; thumbnailUrl: string | null }
 export type EbookItem = { id: string; thumbnailUrl: string | null; title: string }
 
@@ -156,26 +144,22 @@ function EbookMarquee({ items }: { items: EbookItem[] }) {
 export default function WhatsInside({
   clipItems,
   ebookItems,
+  niches,
 }: {
   clipItems:  ClipItem[]
   ebookItems: EbookItem[]
+  niches:     string[]
 }) {
   return (
     <section id="whats-inside" className="bg-[#eeecea] py-12">
       <div className="max-w-[1160px] mx-auto px-6">
-        <div className="inline-flex items-center border border-gray-300 bg-white/50 rounded-full px-4 py-1 mb-6">
-          <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-[0.1em]">What&apos;s Inside ContentKit</span>
-        </div>
         <h2 className="font-black leading-[0.93] tracking-tight text-black" style={{ fontSize: "clamp(30px,5vw,62px)" }}>Videos are the main event.</h2>
-        <p className="font-light italic leading-[1.05] tracking-tight text-gray-300 mb-10" style={{ fontSize: "clamp(30px,5vw,62px)" }}>The ebooks come free on top.</p>
+        <p className="font-light italic leading-[1.05] tracking-tight text-gray-300 mb-10" style={{ fontSize: "clamp(30px,5vw,62px)" }}>Ebooks come with them.</p>
 
         {/* Clips card */}
         <div className="bg-white rounded-3xl p-6 md:p-8 mb-5 border border-gray-100 shadow-sm">
-          <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-3 py-1 mb-5">
-            <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">100,000+ Clips · The Main Event</span>
-          </div>
-          <h3 className="text-[24px] md:text-[30px] font-bold text-black mb-2">Faceless HD &amp; 4K clips</h3>
-          <p className="text-[14px] md:text-[15px] text-gray-500 leading-relaxed mb-6 max-w-[500px]">Stream-ready 9:16 footage across 50+ niches — luxury, fitness, food, business, motivation, nature. Post-ready for TikTok, Reels, Shorts.</p>
+          <h3 className="text-[24px] md:text-[30px] font-bold text-black mb-2">Short vertical clips</h3>
+          <p className="text-[14px] md:text-[15px] text-gray-500 leading-relaxed mb-6 max-w-[500px]">Video clips for TikTok, Reels and Shorts, sorted by niche.</p>
 
           {clipItems.length > 0 && (
             <div className="grid grid-cols-3 md:grid-cols-7 gap-2 mb-6">
@@ -192,57 +176,18 @@ export default function WhatsInside({
             </div>
           )}
 
-          <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-3">Top Niches by Clip Count</p>
-          <div className="flex flex-wrap gap-2 mb-2">
-            {NICHES_TOP.map(([n, c]) => (
-              <span key={n} className="flex items-center justify-between gap-5 border border-gray-200 rounded-lg px-3 py-2 text-[12px]">
-                <span className="font-medium">{n}</span><span className="text-gray-400">{c}</span>
-              </span>
+          <div className="flex flex-wrap gap-2">
+            {niches.map(n => (
+              <span key={n} className="border border-gray-200 rounded-lg px-3 py-2 text-[12px] font-medium">{n}</span>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {NICHES_BOT.map(([n, c]) => (
-              <span key={n} className="flex items-center justify-between gap-5 border border-gray-200 rounded-lg px-3 py-2 text-[12px]">
-                <span className="font-medium">{n}</span><span className="text-gray-400">{c}</span>
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {NICHES_SMALL.map(n => (
-              <span key={n} className="border border-gray-100 bg-gray-50 rounded-md px-2 py-1 text-[10px] font-medium text-gray-400">
-                {n}
-              </span>
-            ))}
-            <span className="border border-gray-100 bg-gray-50 rounded-md px-2 py-1 text-[10px] font-medium text-gray-300 italic">
-              +40 more…
-            </span>
-          </div>
-          <p className="text-[10.5px] text-gray-400 uppercase tracking-wider font-semibold">50+ Niches Total · New Content Added Weekly</p>
         </div>
 
-        {/* Ebooks + Templates */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm overflow-hidden">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-3 py-1 mb-5">
-              <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">5,000+ Files · Bonus Included</span>
-            </div>
-            <h3 className="text-[22px] md:text-[26px] font-bold text-black mb-3">Ebooks &amp; guides</h3>
-            <p className="text-[14px] text-gray-500 leading-relaxed mb-6">Rebrandable PDFs you can rename and resell as your own — or give away as a freebie. Self-help, finance, wellness, productivity.</p>
-            <EbookMarquee items={ebookItems} />
-          </div>
-
-          <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-3 py-1 mb-5">
-              <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Plug-and-Play · Bonus Included</span>
-            </div>
-            <h3 className="text-[22px] md:text-[26px] font-bold text-black mb-3">Templates, presets &amp; sounds</h3>
-            <p className="text-[14px] text-gray-500 leading-relaxed mb-6">Lead magnets, hook lists, IG carousels, content calendars, offer pages, email templates, sound packs.</p>
-            <div className="grid grid-cols-2 gap-2">
-              {TEMPLATES.map(t => (
-                <div key={t} className="border border-gray-200 rounded-xl px-3 md:px-4 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t}</div>
-              ))}
-            </div>
-          </div>
+        {/* Ebooks */}
+        <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm overflow-hidden">
+          <h3 className="text-[22px] md:text-[26px] font-bold text-black mb-3">Ebooks</h3>
+          <p className="text-[14px] text-gray-500 leading-relaxed mb-6">Ebooks to read, use in your work, or include in a product of your own.</p>
+          <EbookMarquee items={ebookItems} />
         </div>
       </div>
     </section>

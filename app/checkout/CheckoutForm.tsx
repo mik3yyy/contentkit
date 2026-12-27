@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { loadStripe } from "@stripe/stripe-js"
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js"
 import { track } from "@/lib/track"
+import { CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
 
@@ -163,11 +164,19 @@ function DemoForm() {
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true"
 
 export default function CheckoutForm() {
+  if (!CHECKOUT_OPEN) {
+    return (
+      <p role="status" className="text-center text-[15px] text-gray-700 leading-relaxed py-12">
+        {CHECKOUT_CLOSED_NOTICE}
+      </p>
+    )
+  }
+  return DEMO_MODE ? <DemoForm /> : <OpenCheckoutForm />
+}
+
+function OpenCheckoutForm() {
   const [clientSecret, setClientSecret] = useState<string | null>(null)
 
-  if (DEMO_MODE) return <DemoForm />
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   useEffect(() => {
     fetch("/api/stripe/create-payment-intent", { method: "POST" })
       .then(r => r.json())

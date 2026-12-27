@@ -48,12 +48,11 @@ export default function FreeSampleCTA() {
         <h2 className="text-[28px] sm:text-[38px] md:text-[50px] font-black tracking-tight leading-[1.05] text-black mb-4">
           Not sure yet?
           <br />
-          <span className="font-light italic text-gray-400">Download 100 clips free.</span>
+          <span className="font-light italic text-gray-400">Download sample clips free.</span>
         </h2>
 
         <p className="text-[15px] md:text-[17px] text-gray-500 leading-relaxed mb-10 max-w-[540px] mx-auto">
-          Get a zip with sample clips from every niche — fitness, gaming, finance, lifestyle, and more.
-          One folder per category. No catch.
+          Get a zip with a few sample clips from each niche, one folder per niche.
         </p>
 
         {done ? (
@@ -100,7 +99,7 @@ export default function FreeSampleCTA() {
         {error && <p className="text-red-500 text-[13px] mt-3">{error}</p>}
 
         <p className="text-[11.5px] text-gray-400 mt-4 font-medium">
-          Zip file · One folder per niche · Unsubscribe anytime
+          Zip file · One folder per niche
         </p>
 
       </div>

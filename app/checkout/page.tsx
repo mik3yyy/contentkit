@@ -13,30 +13,14 @@ export default function CheckoutPage() {
           </div>
 
           <h1 className="text-[28px] sm:text-[36px] font-black tracking-tight text-black leading-tight mb-2">
-            Get lifetime access.<br />Pay once.
+            Clips and ebooks.<br />Pay once.
           </h1>
-          <p className="text-[16px] text-gray-500 mb-8">Everything unlocked forever. No recurring charges.</p>
-
-          <div className="space-y-3 mb-8">
-            {[
-              "100,000+ HD & 4K videos",
-              "5,000+ rebrandable ebooks & guides",
-              "Templates, presets & sound packs",
-              "Full commercial + resell rights",
-              "New content added weekly",
-            ].map(f => (
-              <div key={f} className="flex items-center gap-3 text-[14px] text-gray-700">
-                <svg width="16" height="16" fill="none" stroke="#16a34a" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                {f}
-              </div>
-            ))}
-          </div>
+          <p className="text-[16px] text-gray-500 mb-8">A library of short vertical video clips and ebooks. No subscription.</p>
 
           <div className="flex items-baseline gap-2 mb-1">
             <span className="text-[48px] font-black text-black">$12</span>
-            <span className="text-[16px] text-gray-400 line-through">$80</span>
           </div>
-          <p className="text-[13px] text-gray-500">One-time payment · 85% discount applied</p>
+          <p className="text-[13px] text-gray-500">One payment</p>
         </div>
 
         {/* Right: payment form */}

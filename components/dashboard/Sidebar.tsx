@@ -109,8 +109,8 @@ function SidebarInner() {
       </nav>
 
       <div className="mx-2.5 mb-3 p-3 bg-gray-50 rounded-xl border border-gray-100">
-        <p className="text-[11px] font-semibold text-gray-800 mb-0.5">Lifetime access</p>
-        <p className="text-[11px] text-gray-400 leading-relaxed">Unlimited downloads · New content weekly</p>
+        <p className="text-[11px] font-semibold text-gray-800 mb-0.5">Your library</p>
+        <p className="text-[11px] text-gray-400 leading-relaxed">Search, preview and download</p>
       </div>
     </aside>
   )

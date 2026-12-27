@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import SubscribeButton from "./SubscribeButton"
+import { CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
 
 export default async function UpgradePage() {
   const session = await auth()
@@ -22,7 +23,9 @@ export default async function UpgradePage() {
         <p className="text-[13px] text-white/50 mb-1">Monthly</p>
         <p className="text-[40px] font-bold tracking-tight mb-1">$19<span className="text-[16px] font-medium text-white/50">/mo</span></p>
         <p className="text-[13px] text-white/50 mb-6">2,000 credits every month</p>
-        <SubscribeButton />
+        {CHECKOUT_OPEN
+          ? <SubscribeButton />
+          : <p role="status" className="text-[14px] text-white/80">{CHECKOUT_CLOSED_NOTICE}</p>}
       </div>
 
       <p className="text-[12px] text-white/40">Cancel anytime. Credits reset each billing cycle.</p>

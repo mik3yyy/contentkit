@@ -1,31 +1,24 @@
 "use client"
 
 import { useState } from "react"
+import { FILE_RIGHTS } from "@/lib/fileRights"
 
 const FAQS = [
   {
     q: "What exactly is ContentKit?",
-    a: "ContentKit is a one-time purchase that gives you lifetime access to 100,000+ HD & 4K faceless videos, 5,000+ rebrandable ebooks, templates, sound packs, and more — all hosted on our platform so you can search, preview, and download instantly.",
+    a: "A library of short vertical video clips and ebooks. You sign in, search, preview and download the files.",
   },
   {
     q: "Is it really a one-time payment?",
-    a: "Yes — you pay once and get lifetime access. No subscriptions, no renewals, no hidden fees. We add new content weekly at no extra charge.",
+    a: "Yes. The library is $12, paid once. There is no subscription for it.",
   },
   {
-    q: "Can I resell the content?",
-    a: "Absolutely. You have full commercial and resell rights. Package the videos into niche bundles, rebrand the ebooks under your name, run them as paid ads — and keep 100% of what you earn.",
+    q: "What may I do with the files?",
+    a: FILE_RIGHTS.join(" "),
   },
   {
-    q: "What format are the files?",
-    a: "Videos are MP4 (HD & 4K, 9:16 vertical). Ebooks are PDF. Templates are Canva/Google Docs compatible. Everything is ready to use immediately after download.",
-  },
-  {
-    q: "How do I access everything after purchase?",
-    a: "You'll get instant access to your ContentKit dashboard where you can search, filter by niche, preview clips, and download anything in seconds. No waiting, no approval required.",
-  },
-  {
-    q: "Do you offer refunds?",
-    a: "Yes. We offer a 30-day money-back guarantee. If you're not satisfied for any reason, email us and we'll refund you in full — no questions asked.",
+    q: "How do I get the files after paying?",
+    a: "You set a password for your account, sign in, and download from your library. You can filter by niche and preview clips first.",
   },
 ]
 

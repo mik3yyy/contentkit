@@ -76,17 +76,17 @@ export default function TheProblem() {
           <div>
             <p className="text-[11px] font-semibold text-gray-400 tracking-wider mb-3">01</p>
             <h3 className="text-[19px] font-bold text-black mb-3">Filming takes hours.</h3>
-            <p className="text-[14px] text-gray-500 leading-relaxed">Creating your own faceless content means <strong className="text-gray-700 font-semibold">sourcing footage, editing, and captioning every single post</strong>. That&apos;s three hours of work per clip — before you&apos;ve even hit publish.</p>
+            <p className="text-[14px] text-gray-500 leading-relaxed">Creating your own faceless content means <strong className="text-gray-700 font-semibold">sourcing footage, editing, and captioning every single post</strong>. All of that comes before you&apos;ve even hit publish.</p>
           </div>
           <div>
             <p className="text-[11px] font-semibold text-gray-400 tracking-wider mb-3">02</p>
             <h3 className="text-[19px] font-bold text-black mb-3">Consistency kills most pages.</h3>
-            <p className="text-[14px] text-gray-500 leading-relaxed">Without a ready supply of content, <strong className="text-gray-700 font-semibold">you&apos;re always starting from scratch</strong>. Most creators quit because there&apos;s nothing ready when it&apos;s time to post.</p>
+            <p className="text-[14px] text-gray-500 leading-relaxed">Without a ready supply of content, <strong className="text-gray-700 font-semibold">you&apos;re always starting from scratch</strong>. It is hard to keep posting when nothing is ready.</p>
           </div>
           <div>
             <p className="text-[11px] font-semibold text-gray-400 tracking-wider mb-3">03</p>
             <h3 className="text-[19px] font-bold text-black mb-3">You don&apos;t want to be on camera.</h3>
-            <p className="text-[14px] text-gray-500 leading-relaxed"><strong className="text-gray-700 font-semibold">Privacy, day job, family</strong> — most creators don&apos;t want their face online. Faceless is the answer, but only if you&apos;ve got content ready.</p>
+            <p className="text-[14px] text-gray-500 leading-relaxed"><strong className="text-gray-700 font-semibold">Privacy, day job, family</strong> — there are good reasons to keep your face offline. Faceless is the answer, but only if you&apos;ve got content ready.</p>
           </div>
         </div>
       </div>

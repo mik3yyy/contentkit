@@ -2,8 +2,6 @@ import { prisma } from "@/lib/db"
 import { getPublicUrl } from "@/lib/r2"
 import Navbar from "@/components/landing/Navbar"
 import Hero from "@/components/landing/Hero"
-import AsSeenOn from "@/components/landing/AsSeenOn"
-import ForCreatorsResellers from "@/components/landing/ForCreatorsResellers"
 import TheProblem from "@/components/landing/TheProblem"
 import TheSolution from "@/components/landing/TheSolution"
 import WhatsInside, { type ClipItem, type EbookItem } from "@/components/landing/WhatsInside"
@@ -14,7 +12,6 @@ import FAQ from "@/components/landing/FAQ"
 import DarkCTA from "@/components/landing/DarkCTA"
 import Footer from "@/components/landing/Footer"
 import StickyBar from "@/components/landing/StickyBar"
-import NewMemberToast from "@/components/landing/NewMemberToast"
 import FadeIn from "@/components/ui/FadeIn"
 import type { VideoItem } from "@/components/ui/VideoMarqueeStrip"
 
@@ -23,11 +20,6 @@ export const revalidate = 3000
 function formatTitle(key: string): string {
   if (key === "money-finance") return "Money & Finance"
   return key.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
-}
-
-function formatCount(n: number): string {
-  const thousands = Math.max(1, Math.floor(n / 1000))
-  return `${(thousands * 1000).toLocaleString()}+ clips`
 }
 
 // Query each niche in parallel with its own take — prevents one niche consuming all slots
@@ -111,7 +103,6 @@ export default async function LandingPage() {
     where: { type: "video" },
     _count: { id: true },
     orderBy: { _count: { id: "desc" } },
-    take: 10,
   }).catch(() => [])
 
   // Gaming goes last; everything else keeps count order
@@ -140,7 +131,6 @@ export default async function LandingPage() {
   const nicheRows: NicheRowData[] = orderedNiches.map((g, i) => ({
     key:       g.niche,
     title:     formatTitle(g.niche),
-    count:     formatCount(g._count.id),
     items:     nicheVideos[g.niche] ?? [],
     direction: (i % 2 === 0 ? "forward" : "reverse") as "forward" | "reverse",
   }))
@@ -149,11 +139,9 @@ export default async function LandingPage() {
     <div className="bg-[#eeecea]">
       <Navbar />
       <Hero items={heroItems} />
-      <FadeIn><AsSeenOn /></FadeIn>
-      <FadeIn><ForCreatorsResellers /></FadeIn>
       <FadeIn><TheProblem /></FadeIn>
       <FadeIn><TheSolution /></FadeIn>
-      <FadeIn><WhatsInside clipItems={clipItems} ebookItems={ebookItems} /></FadeIn>
+      <FadeIn><WhatsInside clipItems={clipItems} ebookItems={ebookItems} niches={nicheGroups.map(g => formatTitle(g.niche))} /></FadeIn>
       <FadeIn><NichesSection rows={nicheRows} /></FadeIn>
       <FadeIn><FreeSampleCTA /></FadeIn>
       <FadeIn><Pricing /></FadeIn>
@@ -161,7 +149,6 @@ export default async function LandingPage() {
       <FadeIn><DarkCTA /></FadeIn>
       <FadeIn><Footer /></FadeIn>
       <StickyBar />
-      <NewMemberToast />
     </div>
   )
 }

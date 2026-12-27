@@ -1,8 +1,13 @@
 import { auth } from "@/lib/auth"
 import { getStripe, GENERATE_PRICE_ID } from "@/lib/stripe"
 import { prisma } from "@/lib/db"
+import { CHECKOUT_OPEN, CHECKOUT_CLOSED_NOTICE } from "@/lib/checkout"
 
 export async function POST() {
+  if (!CHECKOUT_OPEN) {
+    return Response.json({ error: CHECKOUT_CLOSED_NOTICE }, { status: 503 })
+  }
+
   const session = await auth()
   if (!session?.user?.email) {
     return Response.json({ error: "Not signed in" }, { status: 401 })

@@ -10,14 +10,14 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "ContentKit – 100,000+ Videos & Ebooks. One Payment.",
+  title: "ContentKit – Short vertical clips and ebooks. One payment.",
   description:
-    "100,000+ HD videos and ebooks across 50+ niches. Post them on TikTok, Reels, Shorts — or resell them as your own. One payment. Lifetime access.",
+    "A library of short vertical video clips and ebooks. $12, one payment.",
   metadataBase: new URL("https://contentkit.houseofmichaels.com"),
   openGraph: {
-    title: "ContentKit – 100,000+ Videos & Ebooks. One Payment.",
+    title: "ContentKit – Short vertical clips and ebooks. One payment.",
     description:
-      "100,000+ HD videos and ebooks across 50+ niches. One payment. Lifetime access.",
+      "A library of short vertical video clips and ebooks. $12, one payment.",
     url: "https://contentkit.houseofmichaels.com",
     siteName: "ContentKit",
     images: [{ url: "/og-image.png", width: 1024, height: 1024, alt: "ContentKit" }],
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "ContentKit – 100,000+ Videos & Ebooks. One Payment.",
-    description: "100,000+ HD videos and ebooks across 50+ niches. One payment. Lifetime access.",
+    title: "ContentKit – Short vertical clips and ebooks. One payment.",
+    description: "A library of short vertical video clips and ebooks. $12, one payment.",
     images: ["/og-image.png"],
   },
 }

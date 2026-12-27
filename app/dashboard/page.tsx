@@ -14,8 +14,6 @@ export default async function DashboardPage() {
     },
   })
 
-  const totalContent = await prisma.content.count()
-
   return (
     <div className="max-w-[1160px] mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8">
       {/* Hero */}
@@ -23,7 +21,7 @@ export default async function DashboardPage() {
         <div className="flex-1 min-w-0 pt-1">
           <div className="flex items-center gap-2 mb-4">
             <span className="w-2 h-2 rounded-full bg-green-500 shrink-0" />
-            <span className="text-[11px] font-mono font-semibold text-gray-500 tracking-widest uppercase">Lifetime Access · Unlimited Downloads</span>
+            <span className="text-[11px] font-mono font-semibold text-gray-500 tracking-widest uppercase">Members&apos; library</span>
           </div>
           <h1 className="leading-[1.1]">
             <span className="text-[28px] sm:text-[36px] md:text-[46px] font-bold text-gray-900">Welcome back, {firstName}.</span>
@@ -34,8 +32,8 @@ export default async function DashboardPage() {
         {/* Stats card */}
         <div className="w-full md:w-[300px] md:shrink-0 bg-[#0e0e0e] text-white rounded-2xl p-5 md:p-6">
           <div className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest mb-1">Your Access</div>
-          <h2 className="text-[20px] md:text-[22px] font-bold mb-2">Full Library Unlocked</h2>
-          <p className="text-[13px] text-gray-400 mb-4 leading-relaxed">Search, preview, and download anything. No limits, no expiry.</p>
+          <h2 className="text-[20px] md:text-[22px] font-bold mb-2">Library unlocked</h2>
+          <p className="text-[13px] text-gray-400 mb-4 leading-relaxed">Search, preview and download the files.</p>
           <Link href="/dashboard/library" className="text-[12px] text-white flex items-center gap-1.5 hover:text-gray-300 transition-colors">
             Browse library
             <svg width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -45,23 +43,8 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* Content launch notice */}
-      <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3.5 mb-6">
-        <svg width="16" height="16" fill="none" stroke="#d97706" strokeWidth="2" viewBox="0 0 24 24" className="shrink-0">
-          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <p className="text-[13px] text-amber-800 font-medium">
-          <span className="font-bold">August 15 —</span> The full library arrives: 100,000+ videos, 500+ ebooks, and all clips will be fully loaded. Everything will be available to download.
-        </p>
-      </div>
-
       {/* Stats row */}
-      <div className="grid grid-cols-3 border border-gray-200 rounded-2xl overflow-hidden mb-6">
-        <div className="p-3 sm:p-5 border-r border-gray-200">
-          <div className="text-[9px] sm:text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2 sm:mb-3">Total Content</div>
-          <div className="text-xl sm:text-3xl font-bold text-gray-900 mb-0.5 sm:mb-1">{totalContent.toLocaleString()}+</div>
-          <div className="text-[11px] sm:text-sm text-gray-400">videos, ebooks &amp; more</div>
-        </div>
+      <div className="grid grid-cols-2 border border-gray-200 rounded-2xl overflow-hidden mb-6">
         <div className="p-3 sm:p-5 border-r border-gray-200">
           <div className="text-[9px] sm:text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2 sm:mb-3">Saved</div>
           <div className="text-xl sm:text-3xl font-bold text-gray-900 mb-0.5 sm:mb-1">{user?.favorites.length ?? 0}</div>
@@ -157,9 +140,8 @@ export default async function DashboardPage() {
 
       {/* Browse CTA */}
       <div className="border border-gray-200 rounded-2xl p-5 md:p-6 text-center">
-        <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">New This Week</p>
-        <h2 className="text-[20px] md:text-[24px] font-bold text-black mb-2">Fresh assets just added</h2>
-        <p className="text-[14px] md:text-[15px] text-gray-500 mb-5">New videos and ebooks are added every week — all yours at no extra charge.</p>
+        <h2 className="text-[20px] md:text-[24px] font-bold text-black mb-2">Browse the library</h2>
+        <p className="text-[14px] md:text-[15px] text-gray-500 mb-5">Filter by niche and preview before you download.</p>
         <Link href="/dashboard/library" className="inline-flex items-center gap-2 bg-black text-white font-semibold text-[14px] px-6 py-3 rounded-xl hover:bg-gray-900 transition-colors">
           Open library
           <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">

@@ -3,19 +3,16 @@ import VideoMarqueeStrip, { type VideoItem } from "@/components/ui/VideoMarqueeS
 export type NicheRowData = {
   key:       string
   title:     string
-  count:     string
   items:     VideoItem[]
   direction: "forward" | "reverse"
 }
 
-function NicheRow({ title, count, items, direction }: Omit<NicheRowData, "key">) {
+function NicheRow({ title, items, direction }: Omit<NicheRowData, "key">) {
   if (items.filter(i => i.videoUrl).length < 3) return null
   return (
     <div className="mb-10">
       <div className="max-w-[1160px] mx-auto px-6 mb-3 flex items-center gap-3">
-        <span className="text-[12px] font-black uppercase tracking-wider">{title}</span>
-        <span className="text-[12px] text-gray-400 font-medium">{count}</span>
-      </div>
+        <span className="text-[12px] font-black uppercase tracking-wider">{title}</span>      </div>
       <VideoMarqueeStrip items={items} direction={direction} speed="slow" cardW={155} cardH={205} />
     </div>
   )
@@ -25,9 +22,8 @@ export default function NichesSection({ rows }: { rows: NicheRowData[] }) {
   return (
     <section id="niches" className="hidden md:block bg-[#eeecea] pt-8 pb-16">
       <div className="max-w-[1160px] mx-auto px-6 mb-10">
-        <h2 className="font-black tracking-tight text-black inline" style={{ fontSize: "clamp(36px,5vw,58px)" }}>Every niche.</h2>
-        <span className="font-light italic tracking-tight text-gray-400 ml-3" style={{ fontSize: "clamp(36px,5vw,58px)" }}>Ready to post.</span>
-        <p className="text-[16px] text-gray-500 mt-3">Browse a taste of what&apos;s inside — <strong className="text-black font-semibold">50+ categories</strong>, all yours from day one.</p>
+        <h2 className="font-black tracking-tight text-black" style={{ fontSize: "clamp(36px,5vw,58px)" }}>Clips by niche.</h2>
+        <p className="text-[16px] text-gray-500 mt-3">A few examples from the library.</p>
       </div>
       {rows.map(({ key, ...rest }, index) => (
         // On mobile show only the top 2 niche rows — keeps simultaneous video count low.

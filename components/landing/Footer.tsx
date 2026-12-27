@@ -17,7 +17,7 @@ export default function Footer() {
                 House of Michaels
               </a>
             </p>
-            <p className="text-[13px] text-gray-500 leading-relaxed">100,000+ viral videos and 5,000+ digital products. One payment, lifetime access.</p>
+            <p className="text-[13px] text-gray-500 leading-relaxed">Short vertical video clips and ebooks. $12, one payment.</p>
           </div>
           <div>
             <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-wider mb-4">Product</p>
